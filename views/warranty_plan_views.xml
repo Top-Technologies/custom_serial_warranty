@@ -1,0 +1,63 @@
+<odoo>
+    <record id="view_warranty_plan_tree" model="ir.ui.view">
+        <field name="name">warranty.plan.tree</field>
+        <field name="model">warranty.plan</field>
+        <field name="arch" type="xml">
+            <list string="Warranty Plans">
+                <field name="name"/>
+                <field name="duration_value"/>
+                <field name="duration_type"/>
+                <field name="start_trigger"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_warranty_plan_form" model="ir.ui.view">
+        <field name="name">warranty.plan.form</field>
+        <field name="model">warranty.plan</field>
+        <field name="arch" type="xml">
+            <form string="Warranty Plan">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="active"/>
+                            <label for="duration_value" string="Duration"/>
+                            <div class="o_row">
+                                <field name="duration_value" class="oe_inline"/>
+                                <field name="duration_type" class="oe_inline"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="start_trigger"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Coverage &amp; Terms">
+                            <field name="coverage_notes"/>
+                        </page>
+                        <page string="Applicable Products &amp; Categories">
+                            <group>
+                                <field name="product_ids" widget="many2many_tags"/>
+                                <field name="category_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_warranty_plan" model="ir.actions.act_window">
+        <field name="name">Warranty Plans</field>
+        <field name="res_model">warranty.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_warranty_plan"
+              name="Warranty Plans"
+              parent="stock.menu_stock_config_settings"
+              action="action_warranty_plan"
+              sequence="50"/>
+</odoo>
